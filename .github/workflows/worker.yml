@@ -8,8 +8,7 @@ on:
         default: maintenance
   schedule:
     - cron: '0 16 * * *'
-    - cron: '37 17 * * *'
-    - cron: '15 */2 * * *'
+    - cron: '35 * * * *'
 permissions:
   contents: read
 concurrency:
