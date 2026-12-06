@@ -51,4 +51,10 @@ jobs:
           SQLITE_QUERY_OAUTH_KV_ID: ${{ vars.SQLITE_QUERY_OAUTH_KV_ID }}
           WORKER_MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 16 * * *' && 'update' || 'autonomous') || inputs.mode }}
           PYTHONIOENCODING: utf-8
-        run: python -X utf8 -u cloud/public_worker.py
+        run: |
+          python -m unittest discover -s cloud -p test_autonomous_backfill.py
+          python -m unittest discover -s cloud -p test_maintenance.py
+          python -m unittest discover -s cloud -p test_public_compute.py
+          python -m unittest discover -s cloud -p test_maintenance_recovery.py
+          node chatgpt_gateway/maintenance-test.mjs
+          python -X utf8 -u cloud/public_worker.py
