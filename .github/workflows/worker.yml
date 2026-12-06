@@ -52,6 +52,7 @@ jobs:
           PYTHONIOENCODING: utf-8
         run: |
           python -m unittest discover -s cloud -p test_autonomous_backfill.py
+          python -m unittest discover -s cloud -p test_financial_backfill.py
           python -m unittest discover -s cloud -p test_maintenance.py
           python -m unittest discover -s cloud -p test_public_compute.py
           python -m unittest discover -s cloud -p test_maintenance_recovery.py
