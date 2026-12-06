@@ -4,7 +4,7 @@ on:
     inputs:
       mode:
         type: choice
-        options: [maintenance, update, query, valuation]
+        options: [maintenance, update, query, valuation, autonomous]
         default: maintenance
   schedule:
     - cron: '0 16 * * *'
@@ -49,6 +49,6 @@ jobs:
           SQLITE_QUERY_OWNER_SHA256: ${{ secrets.SQLITE_QUERY_OWNER_SHA256 }}
           SQLITE_QUERY_SESSION_SECRET: ${{ secrets.SQLITE_QUERY_SESSION_SECRET }}
           SQLITE_QUERY_OAUTH_KV_ID: ${{ vars.SQLITE_QUERY_OAUTH_KV_ID }}
-          WORKER_MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 16 * * *' && 'update' || github.event.schedule == '37 17 * * *' && 'maintenance' || 'valuation') || inputs.mode }}
+          WORKER_MODE: ${{ github.event_name == 'schedule' && (github.event.schedule == '0 16 * * *' && 'update' || 'autonomous') || inputs.mode }}
           PYTHONIOENCODING: utf-8
         run: python -X utf8 -u cloud/public_worker.py
