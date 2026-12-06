@@ -11,3 +11,8 @@ run this workflow; pull requests cannot run it.
 
 Data providers' rate limits, GitHub platform usage policies and hosting quotas
 still apply. There is no promise of unlimited resources.
+
+Daily operational status is recorded in `executor-health.json`. It reports a real
+workflow result and link, without private source code, database data or secrets.
+Historical repair progress is published at
+https://taiwan-market-lab.pages.dev/backfill.html.

@@ -10,7 +10,7 @@ on:
     - cron: '0 16 * * *'
     - cron: '35 * * * *'
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: private-market-writer
   cancel-in-progress: false
@@ -63,8 +63,17 @@ jobs:
         run: |
           python -m unittest discover -s cloud -p test_autonomous_backfill.py
           python -m unittest discover -s cloud -p test_financial_backfill.py
+          python -m unittest discover -s cloud -p test_executor_health.py
           python -m unittest discover -s cloud -p test_maintenance.py
           python -m unittest discover -s cloud -p test_public_compute.py
           python -m unittest discover -s cloud -p test_maintenance_recovery.py
           node chatgpt_gateway/maintenance-test.mjs
           python -X utf8 -u cloud/public_worker.py
+      - name: Publish daily executor health
+        if: always() && hashFiles('cloud/executor_health.py') != ''
+        continue-on-error: true
+        env:
+          PUBLIC_HEALTH_TOKEN: ${{ github.token }}
+          HEALTH_FALLBACK_TOKEN: ${{ secrets.MARKET_SOURCE_TOKEN }}
+          EXECUTOR_JOB_STATUS: ${{ job.status }}
+        run: python -X utf8 -u cloud/executor_health.py
