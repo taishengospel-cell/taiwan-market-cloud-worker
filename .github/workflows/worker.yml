@@ -19,6 +19,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 90
     steps:
+      - name: Reserve disk for immutable SQLite verification copies
+        shell: bash
+        run: |
+          test "$RUNNER_ENVIRONMENT" = github-hosted
+          test "$RUNNER_OS" = Linux
+          # Only unused preinstalled SDKs on the ephemeral hosted VM.
+          for target in /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/share/swift /usr/local/swift /opt/hostedtoolcache/CodeQL; do
+            if test -d "$target"; then sudo rm -rf -- "$target"; fi
+          done
+          df -h .
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           repository: taishengospel-cell/taiwan-market-lab-cloud
