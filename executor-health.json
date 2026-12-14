@@ -1,8 +1,8 @@
 {
   "date": "2026-12-14",
-  "reportedAt": "2026-12-14T07:12:14.681772+00:00",
-  "status": "failure",
-  "reportedRun": "https://github.com/taishengospel-cell/taiwan-market-cloud-worker/actions/runs/49230056943",
+  "reportedAt": "2026-12-14T07:50:57.165618+00:00",
+  "status": "success",
+  "reportedRun": "https://github.com/taishengospel-cell/taiwan-market-cloud-worker/actions/runs/49234004380",
   "privateDataIncluded": false,
   "compute": "standard hosted Linux"
 }
