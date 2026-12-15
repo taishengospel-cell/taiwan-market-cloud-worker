@@ -52,6 +52,10 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
           MARKET_ZERO_PAID_BUDGET_CONFIRMED: 'true'
+          MARKET_VALUATION_MIN_CAP_COVERAGE: ${{ vars.MARKET_VALUATION_MIN_CAP_COVERAGE || '0.80' }}
+          MARKET_VALUATION_MIN_CAP_COUNT_COVERAGE: ${{ vars.MARKET_VALUATION_MIN_CAP_COUNT_COVERAGE || '0.95' }}
+          MARKET_VALUATION_MIN_VALID_COUNT: ${{ vars.MARKET_VALUATION_MIN_VALID_COUNT || '1' }}
+          MARKET_VALUATION_MIN_PERCENTILE_HISTORY: ${{ vars.MARKET_VALUATION_MIN_PERCENTILE_HISTORY || '20' }}
           MARKET_LOCAL_HISTORY_ENABLED: 'true'
           MARKET_MAINTENANCE_RUNNER_SECRET: ${{ secrets.MARKET_MAINTENANCE_RUNNER_SECRET }}
           MARKET_DISPATCH_TOKEN: ${{ secrets.MARKET_SOURCE_TOKEN }}
@@ -67,6 +71,8 @@ jobs:
           python -m unittest discover -s cloud -p test_financial_backfill.py
           python -m unittest discover -s cloud -p test_executor_health.py
           python -m unittest discover -s cloud -p test_maintenance.py
+          python -m unittest discover -s cloud -p test_market_daily_valuation.py
+          node --test chatgpt_gateway/query-test.mjs cloud/test_chatgpt_api.mjs
           python -m unittest discover -s cloud -p test_public_compute.py
           python -m unittest discover -s cloud -p test_maintenance_recovery.py
           node chatgpt_gateway/maintenance-test.mjs
